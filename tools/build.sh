@@ -18,7 +18,7 @@ cp Resources/StageWidth.icns "$root/Resources/"
 cp -R Resources/{en,ru}.lproj "$root/Resources/"
 parts=()
 for arch in "${archs[@]}"; do
-    swiftc -module-cache-path build/modules -target "$arch-apple-macos15.0" -O Sources/*.swift -o "$stage/$arch"
+    swiftc -module-cache-path build/modules -target "$arch-apple-macos15.0" -import-objc-header Sources/WindowIDs.h -O Sources/*.swift -o "$stage/$arch"
     parts+=("$stage/$arch")
 done
 bin="$root/MacOS/StageWidth"

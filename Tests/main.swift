@@ -72,4 +72,24 @@ expect(decision(tucked.insetBy(dx: 1, dy: 0), true) == .cancel, "manual width ov
 expect(decision(tucked.insetBy(dx: 0, dy: 1), false) == .cancel, "manual height overrides pending")
 expect(decision(tucked.offsetBy(dx: 25, dy: 0), true) == .cancel, "unrelated move cancels")
 expect(decision(tucked, true, area: left) == .cancel, "screen change cancels pending")
+var schedule = MonitorSchedule()
+expect(schedule.needsRefresh(at: 0), "initial AX snapshot")
+expect(!schedule.needsRefresh(at: 0.18), "skip steady-state AX polling")
+expect(schedule.needsRefresh(at: 2), "fallback for missing AX events")
+
+let stack: [UInt] = [3, 5, 6]
+func scan(_ ids: [UInt]?, force: Bool = false) -> Bool {
+    schedule.needsGeometry(ids, force: force)
+}
+expect(scan(stack), "first visible stack")
+expect(scan(stack), "catch overview animation after IDs settle")
+expect(!scan(stack), "skip repeated geometry queries")
+expect(scan([5, 3, 6]), "react to window ordering changes")
+expect(scan([5, 3, 6, 8]), "react to overlay")
+expect(scan(nil), "fall back when IDs unavailable")
+expect(scan(stack, force: true), "probe unchanged IDs during active transition")
+expect(scan(stack, force: true), "continue until overview exits")
+expect(scan(stack, force: true), "safety refresh if display geometry changes")
+schedule = MonitorSchedule()
+expect(schedule.needsRefresh(at: 0.1) && scan(stack), "reset after wake or display change")
 print("\(checks) checks passed")

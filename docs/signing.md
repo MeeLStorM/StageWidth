@@ -7,7 +7,7 @@ Official StageWidth packages use a persistent self-signed code-signing certifica
 Download the ZIP and its matching checksum into the same directory. Check both the filename and the digest published for the release. For example, run the following in that directory.
 
 ```sh
-shasum -a 256 -c StageWidth-1.0.2-universal.zip.sha256
+shasum -a 256 -c StageWidth-1.0.3-universal.zip.sha256
 ```
 
 A checksum from the same download location can detect corruption. It cannot establish who published the archive. For a stronger check, compare the signer against a fingerprint you previously verified. From a trusted checkout, run this after unzipping, adjusting the path as needed.

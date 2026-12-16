@@ -6,7 +6,7 @@ all:
 	bash tools/build.sh local
 test:
 	mkdir -p build
-	swiftc $(FLAGS) -target $(TARGET) Sources/WidthHistory.swift Tests/main.swift -o build/WidthTests
+	swiftc $(FLAGS) -target $(TARGET) Sources/WidthHistory.swift Sources/MonitorSchedule.swift Tests/main.swift -o build/WidthTests
 	build/WidthTests
 	plutil -lint Info.plist Resources/*.lproj/*.strings
 release: test

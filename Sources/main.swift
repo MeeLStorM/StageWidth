@@ -8,6 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var paused = false
     private var trusted = false
     private var selected: Window?
+    private var displayedSymbol: String?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         menu.delegate = self
@@ -28,7 +29,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if !paused && trusted { monitor.start() } else { monitor.stop() }
         }
         let symbol = !trusted ? "exclamationmark.triangle" : paused ? "pause.circle" : "arrow.left.and.right.square"
+        guard symbol != displayedSymbol else { return }
         item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "StageWidth")
+        displayedSymbol = symbol
     }
 
     private func add(_ title: String, _ action: Selector? = nil, enabled: Bool = true) {

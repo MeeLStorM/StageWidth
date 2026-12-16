@@ -17,6 +17,7 @@ final class Monitor {
 
     private var entries: [AXUIElement: Entry] = [:]
     private var observers: [pid_t: AXObserver] = [:]
+    private var schedule = MonitorSchedule()
     private var refresh: Timer?
     private var fastCheck: Timer?
     private var transitionEnds: TimeInterval = 0
@@ -60,6 +61,7 @@ final class Monitor {
     }
 
     @objc private func reset() {
+        schedule = MonitorSchedule()
         screenFrames = NSScreen.screens.map(\.frame)
         entries.removeAll()
         transitionEnds = 0
@@ -101,9 +103,12 @@ final class Monitor {
 
     @objc private func activated() {
         guard running else { return }
+        let previous = active?.element
         active = Window.focused()
         if let active {
             listen(active.pid)
+            // Centering may arrive after focus and after the overview is gone.
+            if previous != active.element, entries[active.element]?.pending != nil { beginTransition() }
             inspect(active)
         }
     }
@@ -160,18 +165,28 @@ final class Monitor {
         return false
     }
 
+    private func visibleWindowIDs() -> [UInt]? {
+        guard let ids = SWCopyWindowIDs() else { return nil }
+        return (0..<CFArrayGetCount(ids)).map { UInt(bitPattern: CFArrayGetValueAtIndex(ids, $0)) }
+    }
+
     private func tick() {
+        let now = clock
+        let refreshDue = schedule.needsRefresh(at: now)
+        guard refreshDue || !entries.isEmpty else { return }
         guard enabled else {
             if !entries.isEmpty { entries.removeAll() }
             transitionEnds = 0
             return
         }
-        if !entries.isEmpty && missionControlVisible() { beginTransition() }
-        if active == nil || active?.pid != NSWorkspace.shared.frontmostApplication?.processIdentifier {
-            activated()
-        } else if let active, fastCheck == nil {
-            inspect(active)
+        // Keep the original 180 ms detection cadence. Fetch the expensive
+        // descriptions only on change, during transitions or as a fallback.
+        if !entries.isEmpty,
+           schedule.needsGeometry(visibleWindowIDs(), force: refreshDue || now < transitionEnds),
+           missionControlVisible() {
+            beginTransition()
         }
+        if refreshDue && fastCheck == nil { activated() }
     }
 
     private func beginTransition() {
