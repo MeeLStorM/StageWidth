@@ -1,0 +1,25 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ocean" x1="0" x2=".85" y1=".1" y2="1">
+      <stop stop-color="#2650ad"/><stop offset=".55" stop-color="#162660"/><stop offset="1" stop-color="#0b1136"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1">
+      <stop stop-color="#fffeff"/><stop offset="1" stop-color="#ddedff"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" x2="1">
+      <stop stop-color="#55ffe2"/><stop offset="1" stop-color="#42b6ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="99" y="106" width="826" height="826" rx="191" fill="#060d32" opacity=".17"/>
+  <rect x="100" y="98" width="824" height="824" rx="190" fill="url(#ocean)" stroke="#315391" stroke-width="5"/>
+  <g fill="url(#mint)">
+    <rect x="171" y="309" width="125" height="115" rx="25"/>
+    <rect x="171" y="455" width="125" height="115" rx="25"/>
+    <rect x="171" y="601" width="125" height="115" rx="25"/>
+  </g>
+  <rect x="243" y="258" width="605" height="521" rx="74" fill="#07123e" opacity=".4"/>
+  <rect x="249" y="244" width="605" height="521" rx="74" fill="url(#glass)"/>
+  <path d="M249 365H854" stroke="#bacedf" stroke-width="9"/>
+  <g fill="#7393c0"><circle cx="323" cy="310" r="15"/><circle cx="374" cy="310" r="15"/><circle cx="425" cy="310" r="15"/></g>
+  <path d="M364 560H740M453 469L362 560L453 651M650 469L741 560L650 651" stroke="#1551b1" stroke-width="56" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

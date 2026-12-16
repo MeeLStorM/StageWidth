@@ -1,0 +1,11 @@
+"Accessibility permission required" = "Нужен доступ к управлению окнами";
+"Open Accessibility Settings…" = "Разрешить доступ…";
+"Restoration paused" = "Коррекция приостановлена";
+"Enable Stage Manager and Show Recent Apps" = "Включи «Постановщик» и показ недавних приложений";
+"Could not resize the last window" = "Не удалось изменить размер последнего окна";
+"Expand Current Window to Full Width" = "Развернуть текущее окно по ширине";
+"Resume" = "Возобновить";
+"Pause" = "Приостановить";
+"Launch at Login" = "Запускать при входе";
+"Quit StageWidth" = "Завершить StageWidth";
+"Restorations this session — %ld" = "Восстановлений за сеанс — %ld";
